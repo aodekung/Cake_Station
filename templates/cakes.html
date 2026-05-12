@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}จัดการสินค้า - Cake Station{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 mb-2">
+                🎂 จัดการสินค้า
+            </h1>
+            <p class="text-gray-600">ดูและแก้ไขข้อมูลสินค้าเค้กทั้งหมด</p>
+        </div>
+        <a href="{{ url_for('add_cake') }}" class="bg-gradient-to-r from-pink-500 to-pink-600 text-white font-bold py-3 px-8 rounded-full hover:from-pink-600 hover:to-pink-700 transition shadow-lg">
+            + เพิ่มสินค้าใหม่
+        </a>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="text-indigo-600 hover:text-indigo-800 font-semibold mb-6 inline-block">
+        ← กลับหน้าหลัก
+    </a>
+</div>
+
+{% if cakes %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for cake in cakes %}
+    <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition overflow-hidden border-2 border-pink-100">
+        <!-- Cake Image -->
+        <div class="h-48 bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center overflow-hidden">
+            {% if cake.cat_id == 1 %}
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="{{ cake.name }}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+            {% elif cake.cat_id == 2 %}
+                <img src="https://images.unsplash.com/photo-1587080353051-bae2b6b8b7fd?w=400&h=300&fit=crop" alt="{{ cake.name }}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+            {% elif cake.cat_id == 3 %}
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop" alt="{{ cake.name }}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+            {% elif cake.cat_id == 4 %}
+                <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd64eae?w=400&h=300&fit=crop" alt="{{ cake.name }}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&h=300&fit=crop" alt="{{ cake.name }}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+            {% endif %}
+        </div>
+
+        <!-- Card Content -->
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">{{ cake.name }}</h3>
+            
+            <div class="mb-4 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">หมวดหมู่:</span>
+                    <span class="bg-purple-200 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">
+                        {{ cake.category_name }}
+                    </span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">ราคา:</span>
+                    <span class="text-2xl font-bold text-pink-600">฿{{ "%.2f"|format(cake.price) }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">สต็อก:</span>
+                    <span class="{% if cake.stock > 0 %}text-green-600{% else %}text-red-600{% endif %} font-bold text-lg">
+                        {{ cake.stock }} ชิ้น
+                    </span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3 pt-4 border-t border-gray-200">
+                <a href="{{ url_for('edit_cake', id=cake.id) }}" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition text-center">
+                    ✏️ แก้ไข
+                </a>
+                <form method="POST" action="{{ url_for('delete_cake', id=cake.id) }}" class="flex-1" onsubmit="return confirm('คุณแน่ใจหรือว่าต้องการลบสินค้านี้?');">
+                    <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition">
+                        🗑️ ลบ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-16">
+    <p class="text-2xl text-gray-600 mb-6">ยังไม่มีสินค้า</p>
+    <a href="{{ url_for('add_cake') }}" class="bg-gradient-to-r from-pink-500 to-pink-600 text-white font-bold py-3 px-8 rounded-full hover:from-pink-600 hover:to-pink-700 transition">
+        + เพิ่มสินค้าแรก
+    </a>
+</div>
+{% endif %}
+{% endblock %}

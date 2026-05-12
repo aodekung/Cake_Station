@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cake Station - จัดการร้านเค้ก{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🧁</span>
+                    <a href="{{ url_for('index') }}" class="text-2xl font-bold text-white hover:text-pink-100 transition">
+                        Cake Station
+                    </a>
+                </div>
+                <div class="flex gap-6 items-center">
+                    <a href="{{ url_for('index') }}" class="text-white hover:text-pink-100 font-semibold transition">หน้าแรก</a>
+                    <a href="{{ url_for('cakes') }}" class="text-white hover:text-pink-100 font-semibold transition">สินค้า</a>
+                    <a href="{{ url_for('categories') }}" class="text-white hover:text-pink-100 font-semibold transition">หมวดหมู่</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="max-w-6xl mx-auto px-6 mt-4">
+                    {% if category == 'success' %}
+                        <div class="bg-green-200 border-l-4 border-green-500 text-green-700 p-4 rounded" role="alert">
+                            <p class="font-bold">✓ สำเร็จ</p>
+                            <p>{{ message }}</p>
+                        </div>
+                    {% else %}
+                        <div class="bg-red-200 border-l-4 border-red-500 text-red-700 p-4 rounded" role="alert">
+                            <p class="font-bold">✗ ข้อผิดพลาด</p>
+                            <p>{{ message }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-pink-200 via-purple-200 to-indigo-200 text-gray-700 text-center py-6 mt-12">
+        <p class="font-semibold">🧁 Cake Station - ร้านเค้กออนไลน์ 🧁</p>
+        <p class="text-sm text-gray-600">สร้างด้วย Flask & Tailwind CSS</p>
+    </footer>
+</body>
+</html>
